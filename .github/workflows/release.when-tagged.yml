@@ -12,10 +12,17 @@
 # the publish logic are maintained centrally. This file has zero step-level
 # `uses:`.
 #
+# TWO STEPS ON npmjs.com NEED A PERSON with access to the package. Without them
+# the GitHub Release exists, npm has nothing, and the tag cannot be used again:
+#   1. Before the tag: check that the Trusted Publisher of the package names
+#      this repository.
+#   2. After the run: approve the staged version with 2FA, under "Staged
+#      Packages" or with `npm stage approve <stage-id>`.
+#
 # THE FILENAME MUST STAY release.when-tagged.yml. npm Trusted Publishing
 # validates the CALLER workflow's filename, not the reusable that runs
 # `npm publish`, so the Trusted Publisher configured on npmjs.com
-# (@netresearch -> node-agent-skill-coordinator -> Workflow:
+# (lufox-digital/node-agent-skill-coordinator, Workflow:
 # release.when-tagged.yml) keeps matching only while this filename is
 # unchanged. Editing the contents to call the reusable is fine; renaming is not.
 #
