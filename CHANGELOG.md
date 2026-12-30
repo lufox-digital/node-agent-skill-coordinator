@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+### Changed
+- The company Netresearch DTT GmbH is Lufox Digital GmbH now. The author, the licence and the links name the new company; the package name stays `@netresearch/agent-skill-coordinator`.
+
 ## [0.2.0] - 2026-08-08
 
 ### Changed
