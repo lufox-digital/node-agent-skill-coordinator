@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>lufox-digital/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "The override is for the copy inside ESLint, which asks for version 7 and calls spawn.sync(). Version 8 does not have that function. Lift this when ESLint depends on version 8.",
+      "matchPackageNames": ["cross-spawn"],
+      "allowedVersions": "<8"
+    }
   ]
 }
