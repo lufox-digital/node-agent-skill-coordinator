@@ -61,7 +61,7 @@ test('rejects description containing DEL', () => {
 });
 
 test('rejects description with bidi-override codepoint', () => {
-  const err = validateFrontmatter({ name: 'foo', description: 'safe‮text' });
+  const err = validateFrontmatter({ name: 'foo', description: 'safe\u202etext' });
   assert.match(err ?? '', /bidi/);
 });
 

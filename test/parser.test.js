@@ -63,3 +63,15 @@ test('skips blank lines in frontmatter body', () => {
   assert.ok('frontmatter' in r);
   assert.equal(r.frontmatter.description, 'bar');
 });
+
+test('accepts blanks after the delimiters and blank lines around the body', () => {
+  const r = parseFrontmatter('--- \t\n\n\nname: foo\ndescription: bar\n\n--- \r\n\nbody\n');
+  assert.deepEqual(r, { frontmatter: { name: 'foo', description: 'bar' } });
+});
+
+test('reads a long text without a closing delimiter in linear time', () => {
+  const started = process.hrtime.bigint();
+  const r = parseFrontmatter('---\n' + '\n '.repeat(300_000));
+  assert.ok('error' in r);
+  assert.ok(process.hrtime.bigint() - started < 1_000_000_000n);
+});

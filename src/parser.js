@@ -6,7 +6,7 @@
 // no flow-style. If a real-world skill ever needs richer YAML, swap in
 // js-yaml — but zero deps is preferable on the postinstall hot path.
 
-const FRONTMATTER_RE = /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n/;
+const FRONTMATTER_RE = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n/;
 
 /**
  * Extract and parse YAML frontmatter from a SKILL.md file's contents.
