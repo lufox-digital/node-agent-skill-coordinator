@@ -8,7 +8,7 @@ const NAME_RE = /^[a-z0-9-]{1,64}$/;
 // plus DEL. eslint's no-control-regex rule fires on this — keep it disabled.
 // eslint-disable-next-line no-control-regex
 const C0_OR_DEL = /[\x00-\x1f\x7f]/;
-const BIDI_OVERRIDE = /[‪-‮⁦-⁩]/;
+const BIDI_OVERRIDE = /[\u202a-\u202e\u2066-\u2069]/;
 
 /**
  * @param {Record<string, unknown>} fm
